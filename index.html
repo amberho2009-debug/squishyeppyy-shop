@@ -1,16 +1,194 @@
 <!doctype html>
 <html lang="zh-HK">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@squishyeppyy_ 脆皮 Squishy 落單網</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans TC',sans-serif;color:#334e68;background:linear-gradient(135deg,#eaf5ff,#fff 55%,#d6ecff);min-height:100vh}header{text-align:center;padding:30px 16px 16px}header>div{max-width:900px;margin:auto;background:#fff;border:3px solid #6e8fa8;border-radius:28px;padding:24px;box-shadow:0 8px #9cc6eb}h1{color:#4d96e8;text-shadow:0 3px #fff,0 5px #b6d6f2;margin:6px}a{color:#4d96e8}p{margin:10px}.notice{background:#5ba4e6;color:white;text-align:center;padding:9px;font-weight:900}.tag{display:inline-block;background:#ffe394;border:2px solid #6e8fa8;border-radius:22px;padding:5px 12px;margin:3px;font-size:13px;font-weight:900}main{max-width:1100px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:white;border:2.5px solid #6e8fa8;border-radius:24px;overflow:hidden;box-shadow:0 5px #b6d6f2}.photo{height:120px;background:#eef7ff;display:grid;place-items:center;font-size:54px;border-bottom:2px solid #6e8fa8}.info{padding:14px}.info h2{font-size:16px;min-height:46px}.price{font-weight:900;color:#4d96e8}.btn{cursor:pointer;background:#89c2f5;border:2px solid #6e8fa8;border-radius:24px;padding:9px 15px;color:white;font-weight:900;font-size:14px}.btn:hover{background:#5ba4e6}.bar{position:sticky;top:0;background:#ffffffed;border-bottom:3px solid #6e8fa8;padding:10px;text-align:center;z-index:2}.cart{max-width:900px;margin:25px auto;background:white;border:3px solid #6e8fa8;border-radius:24px;padding:18px}.cartline{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #d6ecff}.cart input{padding:10px;border:2px solid #6e8fa8;border-radius:12px;margin:4px;max-width:100%}footer{text-align:center;padding:25px;background:#d6ecff;border-top:3px solid #6e8fa8;margin-top:30px}@media(max-width:500px){.grid{grid-template-columns:1fr 1fr;gap:10px}.info{padding:10px}.info h2{font-size:14px}}
-</style></head>
-<body><div class="notice">🐹 頭頂有閉路電視！格仔現場切勿用力擠壓，捏壞視作購買 💙</div><header><div><p><a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">Instagram：@squishyeppyy_ ↗</a></p><h1>🐹 @squishyeppyy_ 脆皮 Squishy 落單網</h1><p>🩵 全部 19 款脆皮 Squishy・低至 <span class="tag">HKD 3 起</span></p><span class="tag">🏬 尚德商場 i-level 格仔鋪 D56 格自取</span><span class="tag">🚇 面交將軍澳綫</span><span class="tag">📦 順豐到付</span></div></header><div class="bar">🛍️ 選購脆皮 Squishy　　<button class="btn" onclick="document.querySelector('#cart').scrollIntoView({behavior:'smooth'})">購物車 <span id="count">0</span> 件</button></div><main><div class="grid" id="products"></div><section class="cart" id="cart"><h2>📝 購物車及落單資料</h2><div id="items">購物車暫時空空如也～</div><h3>合計：HKD <span id="total">0</span></h3><p><input id="ig" placeholder="IG User Name（必填）"><select id="pickup"><option>尚德商場 i-level 格仔鋪 D56 格自取</option><option>面交將軍澳綫！</option><option>順豐到付</option></select></p><p><button class="btn" onclick="order()">複製落單資料並 DM Instagram</button></p><p id="msg"></p><p>落單後請 DM <a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">@squishyeppyy_</a> 確認。PayMe / AlipayHK / FPS：97286873</p></section><section class="cart"><b>⚠️ 請愛惜貨品：格仔現場切勿用力擠壓，捏壞視作購買！</b></section></main><footer>🐹 <a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">@squishyeppyy_</a> 脆皮 Squishy 落單網<br>門市地址：尚德商場 i-level 格仔鋪 D56 格</footer>
-<script>
-const products=[['脆皮棉花糖',3,'🍡','經典甜品/美食'],['脆皮自嘲熊饅頭',7,'🐻','經典甜品/美食'],['脆皮冬甩',9,'🍩','經典甜品/美食'],['脆皮波波花',10,'🌼','經典甜品/美食'],['脆皮馬卡龍色系波波/脆片',3,'🍬','經典甜品/美食'],['脆皮荷包蛋',12,'🍳','經典甜品/美食'],['脆皮爆漿荷包蛋',16,'🥚','爆漿系列'],['脆皮爆漿菠蘿包',14,'🥯','爆漿系列'],['脆皮基礎版爆漿鵝蛋',18,'🪺','爆漿系列'],['脆皮多重手感版爆漿鵝蛋',25,'✨','爆漿系列'],['脆皮爆漿鯛魚燒',12,'🐟','爆漿系列'],['脆皮海洋系列（硬脆）',8,'🐚','硬脆系列'],['脆皮花花系列（硬脆）',8,'🌸','硬脆系列'],['脆皮捏捏福袋初嘗版（保底8個）',58,'🎁','福袋系列'],['脆皮捏捏福袋超爽狂捏版（保底12個）',108,'🎉','福袋系列'],['脆皮聖誕系列小盲包',9,'🎅','角色/節日系列'],['脆皮聖誕樹',14,'🎄','角色/節日系列'],['脆皮CHIIKAWA系列',13,'🐹','角色/節日系列'],['脆皮煤炭屎鬼',9,'⚫','角色/節日系列']];let cart={};
-function draw(){document.querySelector('#products').innerHTML=products.map((p,i)=>`<article class="card"><div class="photo">${p[2]}</div><div class="info"><span class="tag">${p[3]}</span><h2>${p[0]}</h2><p class="price">HKD ${p[1]}</p><button class="btn" onclick="add(${i})">+ 加入購物車</button></div></article>`).join('');render()}
-function add(i){cart[i]=(cart[i]||0)+1;render()}function render(){let ids=Object.keys(cart);document.querySelector('#count').textContent=ids.reduce((n,i)=>n+cart[i],0);document.querySelector('#total').textContent=ids.reduce((n,i)=>n+cart[i]*products[i][1],0);document.querySelector('#items').innerHTML=ids.length?ids.map(i=>`<div class="cartline"><span>${products[i][2]} ${products[i][0]} × ${cart[i]}</span><span><button onclick="cart[${i}]--;if(!cart[${i}])delete cart[${i}];render()">−</button> <button onclick="add(${i})">+</button></span></div>`).join(''):'購物車暫時空空如也～'};}
-function order(){let ig=document.querySelector('#ig').value.trim();if(!ig||!Object.keys(cart).length){document.querySelector('#msg').textContent='請填寫 IG 名稱並選擇貨品。';return}let text=`@squishyeppyy_ 落單\nIG：${ig}\n取貨：${document.querySelector('#pickup').value}\n`+Object.keys(cart).map(i=>`${products[i][0]} x${cart[i]}`).join('\n')+`\n總數：HKD ${document.querySelector('#total').textContent}\n付款：PayMe / AlipayHK / FPS 97286873`;if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>{document.querySelector('#msg').textContent='落單資料已複製！請 DM Instagram 確認。'}).catch(()=>{document.querySelector('#msg').textContent=text});else document.querySelector('#msg').textContent=text}
-draw();
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>@squishyeppyy_ 脆皮 Squishy 落單網</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--blue:#89c2f5;--deep:#5ba4e6;--pale:#eaf5ff;--line:#6e8fa8;--ink:#334e68;--yellow:#ffe394}
+    *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--pale),#fff 55%,#d6ecff);min-height:100vh}
+    button,input,select{font-family:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .notice{background:var(--deep);color:#fff;text-align:center;padding:8px;border-bottom:3px solid var(--line);font-weight:900;font-size:14px}
+    nav{position:sticky;top:0;z:20;background:#fffffff2;border-bottom:3px solid var(--line);text-align:center;padding:8px}
+    .nav-btn,.tag,.btn{border:2.5px solid var(--line);border-radius:999px;font-weight:900}
+    .nav-btn{margin:3px;padding:7px 12px;background:#fff;color:var(--ink)}.nav-btn.active{background:var(--line);color:#fff}
+    header{text-align:center;padding:22px 16px 12px}.hero{max-width:980px;margin:auto;background:#fff;border:3px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 8px 0 #9cc6eb}
+    h1{color:#4d96e8;text-shadow:0 3px #fff,0 5px #b6d6f2;margin:6px}.tag{display:inline-block;background:#fff;padding:5px 10px;margin:3px;font-size:12px}.tag.yellow{background:var(--yellow)}
+    main,section{max-width:1120px;margin:auto;padding:16px}.filters{text-align:center;margin-bottom:16px}.filter{margin:3px;padding:8px 12px;background:#fff;border:2.5px solid var(--line);border-radius:999px;font-size:12px;font-weight:900}.filter.active{background:var(--line);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:#fff;border:3px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 5px 0 #b6d6f2;display:flex;flex-direction:column}
+    .photo{height:145px;background:#eef7ff;border-bottom:3px solid var(--line);display:grid;place-items:center;position:relative;font-size:54px}.category{position:absolute;left:8px;top:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 7px;font-size:10px;font-weight:900}.price{position:absolute;right:8px;bottom:8px;background:var(--yellow);border:2px solid var(--line);border-radius:999px;padding:4px 8px;font-size:12px;font-weight:900}
+    .info{padding:12px;flex:1}.info h2{font-size:15px;min-height:42px;margin:0 0 8px}.btn{width:100%;padding:9px;background:var(--blue);color:#fff;box-shadow:0 3px 0 #b6d6f2}.btn:active{transform:translateY(2px)}.qty{display:flex;justify-content:space-between;align-items:center;background:var(--pale);border:2px solid var(--line);border-radius:999px;padding:4px}.qty button{width:30px;height:30px;border:2px solid var(--line);border-radius:50%;background:var(--yellow);font-weight:900}
+    .warning{max-width:1120px;margin:20px auto;background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 5px 0 #b6d6f2;text-align:center}
+    footer{text-align:center;padding:22px;background:#d6ecff;border-top:3px solid var(--line);margin-top:30px}
+    a{color:#4d96e8}.float-cart{position:fixed;z:30;right:18px;bottom:18px;padding:12px 16px;background:var(--deep);color:#fff;border:3px solid var(--line);border-radius:999px;font-weight:900;box-shadow:0 5px 0 #b6d6f2}.cart-count{background:var(--yellow);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:2px 7px}
+    .overlay{position:fixed;inset:0;z:40;background:#334e68aa}.drawer{position:fixed;z:41;right:0;top:0;height:100%;width:min(440px,100%);background:#f2f9ff;border-left:3px solid var(--line);display:flex;flex-direction:column}.drawer-head{background:var(--blue);color:#fff;border-bottom:3px solid var(--line);padding:14px;display:flex;justify-content:space-between}.drawer-body{overflow:auto;padding:14px;flex:1}.drawer-foot{border-top:3px solid var(--line);background:#fff;padding:12px}.close{width:34px;height:34px;border:2px solid var(--line);border-radius:50%;background:#fff}
+    .panel{background:#fff;border:3px solid var(--line);border-radius:24px;padding:16px;margin-bottom:12px}.cart-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px;border:2px solid var(--line);border-radius:14px;margin:6px 0;background:#fff}.cart-row small{color:#4d96e8;font-weight:900}.mini-btn{width:28px;height:28px;border:2px solid var(--line);border-radius:50%;background:var(--yellow);font-weight:900}
+    form label{display:block;font-weight:900;font-size:12px;margin-top:8px}form input,form select{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px;margin-top:4px;background:#fff}
+    .modal{position:fixed;z:50;inset:0;background:#334e68b8;display:grid;place-items:center;padding:12px}.box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border:3px solid var(--line);border-radius:24px}.box-head{background:#d6ecff;border-bottom:3px solid var(--line);padding:13px;display:flex;justify-content:space-between;align-items:center}.box-body{padding:14px}.order-table{width:100%;border-collapse:collapse;border:2px solid var(--line)}.order-table th,.order-table td{border-bottom:1px solid #d6ecff;padding:7px;text-align:left}.order-table th:last-child,.order-table td:last-child{text-align:right}.total-box{background:#fff9e6;border:2px solid var(--line);border-radius:12px;padding:10px;display:flex;justify-content:space-between;font-weight:900}
+    .toast{position:fixed;z:70;left:50%;top:75px;transform:translateX(-50%);background:var(--ink);color:var(--yellow);border:2px solid #fff;border-radius:999px;padding:8px 16px;font-weight:900}
+    .lab{max-width:980px;margin:auto}.sim-card,.gacha-card{background:#fff;border:3px solid var(--line);border-radius:28px;padding:18px;margin:16px 0;box-shadow:0 6px 0 #b6d6f2;text-align:center}.sim-selector{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.sim-choice{border:2px solid var(--line);border-radius:999px;background:#fff;padding:6px 9px;font-weight:900}.sim-choice.active{background:var(--yellow)}.squish{width:180px;height:180px;border:3px solid var(--line);border-radius:50%;background:#fff;box-shadow:0 8px 0 #9cc6eb;font-size:80px;transition:.12s}.squish:active{transform:scale(.82)}.gacha-box{width:150px;height:150px;border:3px solid var(--line);border-radius:26px;background:var(--yellow);display:grid;place-items:center;font-size:70px;margin:10px auto}.shake{animation:shake .55s}.gacha-result{background:var(--pale);border:2px solid var(--line);border-radius:18px;padding:12px;margin:10px auto;max-width:420px}@keyframes shake{20%,60%{transform:rotate(-8deg)}40%,80%{transform:rotate(8deg)}}
+    .admin-box{width:min(1100px,100%)}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.kpi{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center}.order-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;margin:8px 0;font-size:12px}.order-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #d6ecff;padding-bottom:8px}.proof-thumb{width:70px;height:70px;object-fit:cover;border:2px solid var(--line);border-radius:10px}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.photo{height:125px}.hero{padding:13px}h1{font-size:22px}.info h2{font-size:13px}}
+    @media print{body>*:not(.receipt-modal){display:none!important}.receipt-modal{position:fixed!important;inset:0!important;z:9999!important;background:#fff!important}.receipt-modal .box{max-height:none!important;box-shadow:none!important}.receipt-modal button,.receipt-modal .no-print{display:none!important}}
+  </style>
+</head>
+<body>
+  <div class="notice">🐹 頭頂有閉路電視！格仔現場切勿用力擠壓，捏壞視作購買 💙</div>
+  <nav>
+    <button class="nav-btn active" data-view="shop">🛍️ 選購脆皮</button>
+    <button class="nav-btn" data-view="lab">🎮 虛擬體驗館</button>
+    <button class="nav-btn" id="lookup-nav">🧾 查詢賬單</button>
+    <button class="nav-btn" id="admin-nav">🔐 店主後台</button>
+  </nav>
+  <header>
+    <div class="hero">
+      <p><a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">@squishyeppyy_ Instagram ↗</a></p>
+      <h1>🐹 <a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">@squishyeppyy_</a> 脆皮 Squishy 落單網</h1>
+      <p>🩵 全部 19 款脆皮 Squishy・低至 <span class="tag yellow">HKD 3 起</span></p>
+      <span class="tag">🏬 尚德商場 i-level 格仔鋪 D56 格自取</span><span class="tag yellow">🚇 面交將軍澳綫！</span><span class="tag">📦 順豐到付</span>
+    </div>
+  </header>
+
+  <main id="view-shop">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="product-grid"></div>
+    <div class="warning"><b>⚠️ 頭頂有閉路電視！請愛惜貨品</b><br>格仔現場切勿用力擠壓，捏壞視作購買！</div>
+  </main>
+
+  <section id="view-lab" class="hidden lab">
+    <div class="sim-card">
+      <h2>🎮 ASMR 脆皮試捏模擬器</h2>
+      <p>撳落去試捏！感受超 Q 彈脆皮回彈～</p>
+      <div class="sim-selector" id="sim-selector"></div>
+      <h3 id="sim-title"></h3>
+      <button class="squish" id="squish">🥯</button>
+      <p id="sim-feedback">輕按一下聽聽「咔滋！」聲～</p>
+      <p><span class="tag yellow">累計試捏：<b id="sim-count">0</b> 次</span> <span class="tag" id="sim-badge">稱號：脆皮新手 🐹</span></p>
+      <button class="btn" id="sim-add" style="max-width:260px">+ 直接加入購物車</button>
+    </div>
+    <div class="gacha-card">
+      <h2>🎁 小倉鼠今日命定脆皮抽籤</h2>
+      <p>揀唔到要邊款？搖一搖幸運箱！</p>
+      <div class="gacha-box" id="gacha-box">🎁</div>
+      <button class="btn" id="gacha-draw" style="max-width:260px">🎲 立即抽籤！</button>
+      <div class="gacha-result hidden" id="gacha-result">
+        <div id="gacha-emoji" style="font-size:50px">🐹</div><h3 id="gacha-name"></h3><p id="gacha-price"></p><p id="gacha-msg"></p>
+        <button class="btn" id="gacha-add" style="max-width:260px">+ 直接加入購物車</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>🐹 <a href="https://www.instagram.com/squishyeppyy_/">@squishyeppyy_</a> 脆皮 Squishy 落單網 🩵</b></p>
+    <span class="tag">門市地址：尚德商場 i-level 格仔鋪 D56 格</span>
+    <p>落單後請 DM <a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">@squishyeppyy_</a> 確認</p>
+  </footer>
+
+  <button class="float-cart" id="cart-open">🛍️ 購物車 <span class="cart-count" id="cart-badge">0</span></button>
+  <div class="overlay hidden" id="cart-overlay"></div>
+  <aside class="drawer hidden" id="cart-drawer">
+    <div class="drawer-head"><b>🐹 <a href="https://www.instagram.com/squishyeppyy_/" style="color:#fff" target="_blank" rel="noopener">@squishyeppyy_ 落單車</a></b><button class="close" id="cart-close">✕</button></div>
+    <div class="drawer-body">
+      <div id="cart-items"></div>
+      <div class="panel" style="display:flex;justify-content:space-between"><b>金額總數</b><b style="color:#4d96e8;font-size:20px" id="subtotal">HKD 0</b></div>
+      <form class="panel" id="checkout">
+        <h3>📝 塗寫落單資料</h3>
+        <label>IG User Name *</label><input id="customer-ig" required placeholder="@your_ig_name">
+        <label>付款方式 *</label><select id="payment"><option>PayMe</option><option>AlipayHK</option><option>FPS 轉數快</option><option>格仔舖現場付款</option></select>
+        <div class="panel" id="payment-box"><b>收款電話：97286873</b> <button type="button" class="tag" id="copy-phone">複製電話</button></div>
+        <label>付款截圖 <span id="proof-required">*</span></label><input type="file" id="proof" accept="image/png,image/jpeg,image/webp">
+        <div id="proof-preview" class="hidden"><img id="proof-img" style="width:100%;max-height:180px;object-fit:contain"></div>
+        <label>領取方式 *</label><select id="pickup"><option>尚德商場 i-level 格仔鋪 D56 格自取</option><option>面交將軍澳綫！</option><option>順豐到付</option></select>
+        <div id="sf-fields" class="hidden"><label>收件人姓名</label><input id="sf-name"><label>電話號碼</label><input id="sf-phone"><label>順豐站／智能櫃編號</label><input id="sf-code"></div>
+      </form>
+    </div>
+    <div class="drawer-foot"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>合計</b><b id="cart-total" style="color:#4d96e8;font-size:22px">HKD 0</b></div><button class="btn" id="submit-order" form="checkout">提交並生成專屬賬單</button></div>
+  </aside>
+
+  <div class="modal hidden receipt-modal" id="receipt-modal">
+    <div class="box">
+      <div class="box-head"><b>@squishyeppyy_ 專屬賬單</b><span class="tag yellow" id="receipt-status">待核對</span></div>
+      <div class="box-body">
+        <div class="panel"><p><b>訂單編號：</b><span id="receipt-id"></span></p><p><b>時間：</b><span id="receipt-time"></span></p><p><b>IG：</b><span id="receipt-ig"></span></p><p><b>付款：</b><span id="receipt-payment"></span></p><p><b>取貨：</b><span id="receipt-pickup"></span></p><p id="receipt-sf"></p></div>
+        <table class="order-table"><thead><tr><th>貨品</th><th>數量</th><th>小計</th></tr></thead><tbody id="receipt-items"></tbody></table>
+        <div class="total-box"><span>金額總數</span><span id="receipt-total"></span></div>
+        <div class="panel hidden" id="receipt-proof"><img id="receipt-img" style="width:100%;max-height:220px;object-fit:contain"></div>
+        <p style="text-align:center;font-weight:900">請截圖賬單並 DM <a href="https://www.instagram.com/squishyeppyy_/" target="_blank" rel="noopener">@squishyeppyy_</a> 核對發貨 💙</p>
+        <div class="no-print"><button class="btn" id="copy-receipt" style="margin:5px 0">📋 複製賬單文字</button><button class="btn" id="print-receipt" style="margin:5px 0">🖨️ 列印／存 PDF</button></div>
+        <button class="btn no-print" id="receipt-close" style="margin-top:5px">返回商店</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="lookup-modal"><div class="box" style="max-width:430px"><div class="box-head"><b>🧾 查詢專屬賬單</b><button class="close" id="lookup-close">✕</button></div><div class="box-body"><form id="lookup-form"><input id="lookup-input" required placeholder="輸入訂單編號"><button class="btn" style="margin-top:10px">查詢</button></form><p id="lookup-error" style="color:#b91c1c;font-weight:900"></p></div></div></div>
+
+  <div class="modal hidden" id="admin-modal">
+    <div class="box admin-box"><div class="box-head"><b>🔐 店主後台</b><button class="close" id="admin-close">✕</button></div>
+      <div class="box-body">
+        <form class="panel" id="admin-login"><h3 style="text-align:center">請輸入店主密碼</h3><input type="password" id="admin-pass" required placeholder="店主密碼"><button class="btn" style="margin-top:8px">登入</button><p id="admin-error" style="color:#b91c1c;font-weight:900"></p></form>
+        <div id="admin-dashboard" class="hidden">
+          <div class="kpis"><div class="kpi"><small>總訂單數</small><h3 id="kpi-total">0</h3></div><div class="kpi"><small>待核對</small><h3 id="kpi-pending">0</h3></div><div class="kpi"><small>總營業額</small><h3 id="kpi-revenue">HKD 0</h3></div><div class="kpi"><small>已發貨／完成</small><h3 id="kpi-shipped">0</h3></div></div>
+          <div class="panel" style="display:flex;gap:8px;flex-wrap:wrap"><select id="admin-status" style="width:auto"><option value="all">全部狀態</option><option>待核對</option><option>已確認收款</option><option>已備貨</option><option>已發貨</option><option>已完成</option></select><input id="admin-search" placeholder="搜尋單號／IG" style="flex:1"></div>
+          <div id="admin-orders"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+
+  <script>
+    const products=[
+      ['脆皮棉花糖',3,'🍡','經典甜品/美食'],['脆皮自嘲熊饅頭',7,'🐻','經典甜品/美食'],['脆皮冬甩',9,'🍩','經典甜品/美食'],['脆皮波波花',10,'🌼','經典甜品/美食'],['脆皮馬卡龍色系波波/脆片',3,'🍬','經典甜品/美食'],['脆皮荷包蛋',12,'🍳','經典甜品/美食'],['脆皮爆漿荷包蛋',16,'🥚','爆漿系列'],['脆皮爆漿菠蘿包',14,'🥯','爆漿系列'],['脆皮基礎版爆漿鵝蛋',18,'🪺','爆漿系列'],['脆皮多重手感版爆漿鵝蛋',25,'✨','爆漿系列'],['脆皮爆漿鯛魚燒',12,'🐟','爆漿系列'],['脆皮海洋系列（硬脆）',8,'🐚','硬脆系列'],['脆皮花花系列（硬脆）',8,'🌸','硬脆系列'],['脆皮捏捏福袋初嘗版（保底8個）',58,'🎁','福袋系列'],['脆皮捏捏福袋超爽狂捏版（保底12個）',108,'🎉','福袋系列'],['脆皮聖誕系列小盲包',9,'🎅','角色/節日系列'],['脆皮聖誕樹',14,'🎄','角色/節日系列'],['脆皮CHIIKAWA系列',13,'🐹','角色/節日系列'],['脆皮煤炭屎鬼',9,'⚫','角色/節日系列']
+    ].map((p,i)=>({id:i+1,name:p[0],price:p[1],emoji:p[2],category:p[3]}));
+    const KEY='squishyeppyy_orders_v3';
+    let cart={},orders=JSON.parse(localStorage.getItem(KEY)||'[]'),category='all',proof='',simIndex=7,lastGacha=null,simCount=0,toastTimer;
+    function $(s){return document.querySelector(s)} function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),2200)}
+    function copy(s){navigator.clipboard?.writeText(s).catch(()=>{});if(!navigator.clipboard){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}}
+    function showView(v){$('#view-shop').classList.toggle('hidden',v!=='shop');$('#view-lab').classList.toggle('hidden',v!=='lab');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
+    document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+    function renderFilters(){
+      const cats=['全部款式 (19)','經典甜品/美食','爆漿系列','硬脆系列','福袋系列','角色/節日系列'];
+      $('#filters').innerHTML=cats.map((c,i)=>`<button class="filter ${i===0?'active':''}" data-index="${i}">${c}</button>`).join('');
+      document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{
+        document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        category=b.dataset.index==='0'?'all':b.textContent;
+        renderProducts();
+      });
+    }
+    function renderProducts(){const list=category==='all'?products:products.filter(p=>p.category===category);$('#product-grid').innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.emoji}<span class="category">${p.category}</span><span class="price">HKD ${p.price}</span></div><div class="info"><h2>${p.name}</h2>${cart[p.id]?`<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>已選 ${cart[p.id]}</b><button onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="btn" onclick="addToCart(${p.id})">+ 加入購物車</button>`}</div></article>`).join('')}
+    function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();renderProducts();toast('已加入購物車 ✨')}window.addToCart=addToCart;
+    function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart();renderProducts()}window.changeQty=changeQty;
+    function cartTotal(){return Object.keys(cart).reduce((n,id)=>n+(products[id-1].price*cart[id]),0)}
+    function renderCart(){const ids=Object.keys(cart),count=ids.reduce((n,id)=>n+cart[id],0),total=cartTotal();$('#cart-badge').textContent=count;$('#subtotal').textContent=$('#cart-total').textContent=`HKD ${total}`;$('#submit-order').disabled=!ids.length;$('#cart-items').innerHTML=ids.length?ids.map(id=>{const p=products[id-1];return `<div class="cart-row"><div><b>${p.emoji} ${p.name}</b><br><small>HKD ${p.price}</small></div><div><button class="mini-btn" onclick="changeQty(${id},-1)">−</button> <b>${cart[id]}</b> <button class="mini-btn" onclick="changeQty(${id},1)">+</button></div></div>`}).join(''):'<div class="panel" style="text-align:center">購物車暫時空空如也～</div>'}
+    function openCart(){ $('#cart-overlay').classList.remove('hidden');$('#cart-drawer').classList.remove('hidden') }function closeCart(){ $('#cart-overlay').classList.add('hidden');$('#cart-drawer').classList.add('hidden') }
+    $('#cart-open').onclick=openCart;$('#cart-close').onclick=closeCart;$('#cart-overlay').onclick=closeCart;
+    $('#payment').onchange=()=>{const inStore=$('#payment').value==='格仔舖現場付款';$('#payment-box').classList.toggle('hidden',inStore);$('#proof-required').classList.toggle('hidden',inStore)};
+    $('#copy-phone').onclick=()=>{copy('97286873');toast('已複製收款電話 97286873')};
+    $('#pickup').onchange=()=>{const sf=$('#pickup').value==='順豐到付';$('#sf-fields').classList.toggle('hidden',!sf);['sf-name','sf-phone','sf-code'].forEach(id=>$('#'+id).required=sf)};
+    $('#proof').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,800/i.width);c.width=i.width*scale;c.height=i.height*scale;c.getContext('2d').drawImage(i,0,0,c.width,c.height);proof=c.toDataURL('image/jpeg',.72);$('#proof-img').src=proof;$('#proof-preview').classList.remove('hidden')};i.src=r.result};r.readAsDataURL(f)};
+    $('#checkout').onsubmit=e=>{e.preventDefault();if(!Object.keys(cart).length)return toast('請先選購貨品');const payment=$('#payment').value;if(payment!=='格仔舖現場付款'&&!proof)return toast('請先上載付款截圖');const now=new Date(),id=`SQ-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`,pickup=$('#pickup').value,o={orderId:id,time:now.toLocaleString('zh-HK'),ig:$('#customer-ig').value.trim(),payment,pickup,sf:pickup==='順豐到付'?{name:$('#sf-name').value.trim(),phone:$('#sf-phone').value.trim(),code:$('#sf-code').value.trim()}:null,items:Object.keys(cart).map(id=>{const p=products[id-1];return{name:p.name,price:p.price,qty:cart[id]}}),total:cartTotal(),proof,status:'待核對',tracking:''};orders.unshift(o);try{localStorage.setItem(KEY,JSON.stringify(orders))}catch(err){o.proof='';toast('訂單已生成，但截圖太大，未能儲存')}cart={};proof='';e.target.reset();$('#proof-preview').classList.add('hidden');$('#sf-fields').classList.add('hidden');renderCart();renderProducts();closeCart();openReceipt(o)};
+    function openReceipt(o){$('#receipt-status').textContent=o.status;$('#receipt-id').textContent=o.orderId;$('#receipt-time').textContent=o.time;$('#receipt-ig').textContent=o.ig;$('#receipt-payment').textContent=o.payment+'（97286873）';$('#receipt-pickup').textContent=o.pickup;$('#receipt-sf').textContent=o.sf?`順豐：${o.sf.name} / ${o.sf.phone} / ${o.sf.code}`:'';$('#receipt-items').innerHTML=o.items.map(i=>`<tr><td>${i.name}</td><td>x${i.qty}</td><td>HKD ${i.price*i.qty}</td></tr>`).join('');$('#receipt-total').textContent=`HKD ${o.total}`;$('#receipt-proof').classList.toggle('hidden',!o.proof);if(o.proof)$('#receipt-img').src=o.proof;$('#receipt-modal').classList.remove('hidden')}
+    $('#receipt-close').onclick=()=>$('#receipt-modal').classList.add('hidden');$('#print-receipt').onclick=()=>window.print();
+    $('#copy-receipt').onclick=()=>{const o=orders.find(x=>x.orderId===$('#receipt-id').textContent);if(!o)return;copy(`【@squishyeppyy_ 專屬賬單】\n單號：${o.orderId}\nIG：${o.ig}\n付款：${o.payment}\n取貨：${o.pickup}\n${o.items.map(i=>`・${i.name} x${i.qty}`).join('\n')}\n總數：HKD ${o.total}`);toast('已複製賬單文字')}
+    $('#lookup-nav').onclick=()=>{$('#lookup-modal').classList.remove('hidden');$('#lookup-error').textContent='' };$('#lookup-close').onclick=()=>$('#lookup-modal').classList.add('hidden');
+    $('#lookup-form').onsubmit=e=>{e.preventDefault();const q=$('#lookup-input').value.trim().toUpperCase(),o=orders.find(x=>x.orderId.toUpperCase()==q);if(!o){$('#lookup-error').textContent='搵唔到呢張單號！';return}$('#lookup-modal').classList.add('hidden');openReceipt(o)};
+    $('#admin-nav').onclick=()=>$('#admin-modal').classList.remove('hidden');$('#admin-close').onclick=()=>$('#admin-modal').classList.add('hidden');
+    $('#admin-login').onsubmit=e=>{e.preventEvent?.();e.preventDefault();if($('#admin-pass').value.trim()==='5656'){$('#admin-login').classList.add('hidden');$('#admin-dashboard').classList.remove('hidden');renderAdmin()}else $('#admin-error').textContent='密碼錯誤！'};
+    function renderAdmin(){const statuses=['待核對','已確認收款','已備貨','已發貨','已完成'];$('#kpi-total').textContent=orders.length;$('#kpi-pending').textContent=orders.filter(o=>o.status==='待核對').length;$('#kpi-revenue').textContent=`HKD ${orders.reduce((n,o)=>n+o.total,0)}`;$('#kpi-shipped').textContent=orders.filter(o=>o.status==='已發貨'||o.status==='已完成').length;const sf=$('#admin-status').value,q=$('#admin-search').value.toLower?.()||'',list=orders.filter(o=>(sf==='all'||o.status===sf)&&(!q||`${o.orderId} ${o.ig}`.toLowerCase().includes(q)));$('#admin-orders').innerHTML=list.length?list.map(o=>`<div class="order-card"><div class="order-head"><div><b style="color:#4d96e8">${o.orderId}</b> <b>${o.ig}</b><br>${o.time}</div><div><b>HKD ${o.total}</b> <select onchange="setStatus('${o.orderId}',this.value)">${statuses.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div><p>${o.payment}／${o.pickup}${o.sf?`／${o.sf.name} ${o.sf.phone} ${o.sf.code}`:''}</p><p>${o.items.map(i=>`・${i.name} x${i.qty}`).join('<br>')}</p><div style="display:flex;gap:8px;align-items:center">${o.proof?`<img class="proof-thumb" src="${o.proof}" alt="付款截圖">`:'<small>無付款截圖</small>'}<input value="${o.tracking||''}" onchange="setTracking('${o.orderId}',this.value)" placeholder="寄件單號／備註" style="flex:1"><button class="tag" onclick="copyInfo('${o.orderId}')">複製資料</button><button class="tag" onclick="deleteOrder('${o.orderId}')">刪除</button></div></div>`).join(''):'<div class="panel" style="text-align:center">未有符合條件嘅訂單</div>'}
+    $('#admin-status').onchange=renderAdmin;$('#admin-search').oninput=renderAdmin;
+    function setStatus(id,status){const o=orders.find(x=>x.orderId===id);if(o){o.status=status;localStorage.setItem(KEY,JSON.stringify(orders));renderAdmin();toast('已更新訂單狀態')}}window.setStatus=setStatus;
+    function setTracking(id,t){const o=orders.find(x=>x.orderId===id);if(o){o.tracking=t;localStorage.setItem(KEY,JSON.stringify(orders));toast('已儲存寄件資料')}}window.setTracking=setTracking;
+    function deleteOrder(id){if(!confirm('確定刪除呢張訂單？'))return;orders=orders.filter(o=>o.orderId!==id);localStorage.setItem(KEY,JSON.stringify(orders));renderAdmin();toast('訂單已刪除')}window.deleteOrder=deleteOrder;
+    function copyInfo(id){const o=orders.find(x=>x.orderId===id);if(!o)return;copy(o.sf?`單號：${o.orderId}\nIG：${o.ig}\n收件人：${o.sf.name}\n電話：${o.sf.phone}\n順豐站：${o.sf.code}`:`單號：${o.orderId}\nIG：${o.ig}\n取貨：${o.pickup}`);toast('已複製寄件資料')}window.copyInfo=copyInfo;
+    function renderSim(){$('#sim-selector').innerHTML=[7,8,9,10,11].map(id=>`<button class="sim-choice ${id===simIndex?'active':''}" data-sim="${id}">${products[id-1].emoji} ${products[id-1].name}</button>`).join('');document.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{simIndex=+b.dataset.sim;renderSim();$('#sim-title').textContent=products[simIndex-1].name;$('#squish').textContent=products[simIndex-1].emoji})}
+    $('#squish').onclick=()=>{simCount++;$('#sim-count').textContent=simCount;$('#sim-badge').textContent=simCount>=30?'稱號：脆皮大師 👑':simCount>=10?'稱號：解壓小能手 ✨':'稱號：脆皮新手 🐹';const m=['咔滋！超脆超解壓～','啵唧！慢回彈手感好正！','嘶啦！脆皮聲好治癒 💙','哇！好似真係捏緊咁！'];$('#sim-feedback').textContent=m[Math.floor(Math.random()*m.length)]};
+    $('#sim-add').onclick=()=>addToCart(simIndex);
+    $('#gacha-draw').onclick=()=>{const box=$('#gacha-box');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');setTimeout(()=>{lastGacha=products[Math.floor(Math.random()*products.length)];$('#gacha-emoji').textContent=lastGacha.emoji;$('#gacha-name').textContent=lastGacha.name;$('#gacha-price').textContent=`HKD ${lastGacha.price}`;$('#gacha-msg').textContent=['今日好運爆棚！','超治癒運勢！','小倉鼠話呢款係今日命定脆皮！','脆皮聲響起，好心情 double！'][Math.floor(Math.random()*4)];$('#gacha-result').classList.remove('hidden')},550)};
+    $('#gacha-add').onclick=()=>{if(lastGacha)addToCart(lastGacha.id)};
+    renderFilters();renderProducts();renderCart();renderSim();$('#sim-title').textContent=products[simIndex-1].name;$('#squish').textContent=products[simIndex-1].emoji;
+  </script>
+</body>
+</html>
