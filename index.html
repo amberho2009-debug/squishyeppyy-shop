@@ -143,7 +143,7 @@
       ['脆皮棉花糖',3,'🍡','經典甜品/美食'],['脆皮自嘲熊饅頭',7,'🐻','經典甜品/美食'],['脆皮冬甩',9,'🍩','經典甜品/美食'],['脆皮波波花',10,'🌼','經典甜品/美食'],['脆皮馬卡龍色系波波/脆片',3,'🍬','經典甜品/美食'],['脆皮荷包蛋',12,'🍳','經典甜品/美食'],['脆皮爆漿荷包蛋',16,'🥚','爆漿系列'],['脆皮爆漿菠蘿包',14,'🥯','爆漿系列'],['脆皮基礎版爆漿鵝蛋',18,'🪺','爆漿系列'],['脆皮多重手感版爆漿鵝蛋',25,'✨','爆漿系列'],['脆皮爆漿鯛魚燒',12,'🐟','爆漿系列'],['脆皮海洋系列（硬脆）',8,'🐚','硬脆系列'],['脆皮花花系列（硬脆）',8,'🌸','硬脆系列'],['脆皮捏捏福袋初嘗版（保底8個）',58,'🎁','福袋系列'],['脆皮捏捏福袋超爽狂捏版（保底12個）',108,'🎉','福袋系列'],['脆皮聖誕系列小盲包',9,'🎅','角色/節日系列'],['脆皮聖誕樹',14,'🎄','角色/節日系列'],['脆皮CHIIKAWA系列',13,'🐹','角色/節日系列'],['脆皮煤炭屎鬼',9,'⚫','角色/節日系列']
     ].map((p,i)=>({id:i+1,name:p[0],price:p[1],emoji:p[2],category:p[3]}));
     const KEY='squishyeppyy_orders_v3';
-    let cart={},orders=JSON.parse(localStorage.getItem(KEY)||'[]'),category='all',proof='',simIndex=7,lastGacha=null,simCount=0,toastTimer;
+    let cart={},orders=JSON.parse(localStorage.getItem(KEY)||'[]'),category='all',proof='',simIndex=8,lastGacha=null,simCount=0,toastTimer;
     function $(s){return document.querySelector(s)} function toast(s){$('#toast').textContent=s;$('#toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.add('hidden'),2200)}
     function copy(s){navigator.clipboard?.writeText(s).catch(()=>{});if(!navigator.clipboard){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}}
     function showView(v){$('#view-shop').classList.toggle('hidden',v!=='shop');$('#view-lab').classList.toggle('hidden',v!=='lab');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v))}
